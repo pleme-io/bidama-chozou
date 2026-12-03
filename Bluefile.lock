@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "bluefile_b3": "b3:9d7ef65bac24d67b57afc768f38d8097005c71f62dbaf0a96f2d5f6da5384970",
+  "bluefile_b3": "b3:1a14e83caa4c4a3e1db4661cc9e158e3223bb85589e9cb731f02762fb6856efc",
   "manifest": {
     "schema": 1,
     "name": "bidama-chozou",
@@ -21,7 +21,8 @@
         "inputs": [
           "bidamas",
           "heni"
-        ]
+        ],
+        "stage": "ci"
       }
     },
     "apps": {},
