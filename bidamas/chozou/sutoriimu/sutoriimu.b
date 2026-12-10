@@ -63,6 +63,22 @@ def need_name(what, name)
 end
 
 @doc """
+subject_token: one NATS subject token for a name: dots, spaces and wildcards become _, and nothing becomes _.
+
+    subject_token("v4.3.0") #=> "v4_3_0"
+    subject_token("a.b c*>") #=> "a_b_c__"
+    subject_token(nil) #=> "_"
+    subject_token("") #=> "_"
+"""
+def subject_token(name)
+  if name.nil? or name == ""
+    "_"
+  else
+    reduce((s, ch) -> replace(s, ch, "_"), to_s(name), [".", " ", "*", ">"])
+  end
+end
+
+@doc """
 answer: a JetStream API reply read as a record; an error reply raises :jetstream.
 
     get(answer(json_stringify({seq: 3})), "seq") #=> 3
